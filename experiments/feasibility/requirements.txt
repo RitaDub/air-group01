@@ -1,0 +1,6 @@
+datasets
+bm25s
+sentence-transformers
+ranx
+openai
+python-dotenv
