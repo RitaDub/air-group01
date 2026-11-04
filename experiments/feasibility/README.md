@@ -35,3 +35,7 @@ Include the following in your .gitignore
 - `.venv/`
 - `.env`
 - `__pycache__/`
+
+
+## TO DO
+- [] move `requirements.txt` and `.env` to the root
