@@ -49,4 +49,5 @@ Include the following in your .gitignore
 - [x] move `requirements.txt` and `.env` to the root
 - [x] move and update `README.md`
 - [x] create `README.md` for feasibility tests
-- [ ] add version to `requirements.txt`
+- [x] add version to `requirements.txt`
+- [ ] finish `README.md` for feasibility tests

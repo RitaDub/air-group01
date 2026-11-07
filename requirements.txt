@@ -1,6 +1,8 @@
-datasets
-bm25s
-sentence-transformers
-ranx
-openai
-python-dotenv
+datasets==5.1.0
+bm25s==0.3.16
+sentence-transformers==6.2.0
+ranx==0.3.21
+openai==3.45.0
+python-dotenv==1.2.4
+pandas==3.1.1
+torch==2.15.0
