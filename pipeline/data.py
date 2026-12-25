@@ -2,18 +2,20 @@ from datasets import load_dataset
 
 def load_scifact():
   """
-  Loads the datasets, builds the dataframes and relevance dictionary
+  Load the BEIR SciFact corpus, test claims and relevance judgments.
 
-  Returns:
-  -----------
-  List
-    doc_ids           Document IDs
-    doc_texts         Document texts
-    query_ids         Query IDs
-    query_texts       Query texts
-  
-  Dictionary
-    qrels_dict        Relevance Dictionary
+  Returns
+  -------
+  doc_ids : list[str]
+      Document IDs.
+  doc_texts : list[str]
+      Title and abstract of each document, in the same order as doc_ids.
+  query_ids : list[str]
+      IDs of the claims in the test split.
+  query_texts : list[str]
+      Text of each claim, in the same order as query_ids.
+  qrels_dict : dict[str, dict[str, int]]
+      Relevant documents per claim: {claim_id: {doc_id: 1}}.
   """
   # build dataframes
   corpus_df, queries_df, qrels_df = _load_frames()
@@ -32,14 +34,16 @@ def load_scifact():
 
 def _load_frames():
   """
-    Loads datasets, and builds data frames
-  
-    Returns: 
-    -----------
-    DataFrame
-        corpus_df     Corpus DataFrame
-        queries_df    Queries DataFrame
-        qrels_df      Relevancy DataFrame
+  Load the SciFact tables as DataFrames, with all IDs as strings.
+
+  Returns
+  -------
+  corpus_df : pandas.DataFrame
+      All documents, with columns _id, title and text.
+  queries_df : pandas.DataFrame
+      All claims, not only those in the test split.
+  qrels_df : pandas.DataFrame
+      Relevance judgments of the test split.
   """
   # load the datasets
   corpus_splits = load_dataset("BeIR/scifact", "corpus")
@@ -63,12 +67,17 @@ def _load_frames():
 
 def _build_qrels(qrels_df):
   """
-  Builds relevance directory
+  Convert the relevance judgments into a dictionary.
 
-  Returns: 
-  -----------
-  Dictionary
-      qrels_dict        Relevance Dictionary
+  Parameters
+  ----------
+  qrels_df : pandas.DataFrame
+      Relevance judgments, with columns query-id and corpus-id.
+
+  Returns
+  -------
+  dict[str, dict[str, int]]
+      Relevant documents per claim: {claim_id: {doc_id: 1}}.
   """
   qrels_dict = {} 
 
