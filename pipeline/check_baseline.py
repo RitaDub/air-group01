@@ -13,10 +13,10 @@ def baseline():
   qrels = Qrels(qrels_dict)
 
   bm25_run_dict = bm25_rankings(doc_ids, doc_texts, query_ids, query_texts, k=100)
-  run_evaluation("bm25", bm25_run_dict, qrels)
+  run_evaluation("BM25", bm25_run_dict, qrels)
 
   dense_run_dict = dense_rankings(doc_ids, doc_texts, query_ids, query_texts, k=100)
-  run_evaluation("dense", dense_run_dict, qrels)
+  run_evaluation("Dense", dense_run_dict, qrels)
 
 def run_evaluation(name, rankings, qrels):
   """
