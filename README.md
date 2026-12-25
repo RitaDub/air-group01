@@ -1,8 +1,6 @@
 # air-group01
 Group project for Advanced Information Retrieval course of winter term 2026 (TUG).
 
-> draft README, for reproducibility
-
 # Setup
 
 ## Packages
@@ -45,9 +43,14 @@ Include the following in your .gitignore
 - `__pycache__/`
 
 
-## TO DO
-- [x] move `requirements.txt` and `.env` to the root
-- [x] move and update `README.md`
-- [x] create `README.md` for feasibility tests
-- [x] add version to `requirements.txt`
-- [x] finish `README.md` for feasibility tests draft
+## Dataset
+ 
+[BeIR/scifact](https://huggingface.co/datasets/BeIR/scifact) is a scientific claim verification dataset in BEIR format:
+ 
+| Part | Source | Used as |
+| --- | --- | --- |
+| `corpus` | `BeIR/scifact`, config `corpus` | 5,183 scientific abstracts (`_id`, `title`, `text`); each document is `title + " " + text` |
+| `queries` | `BeIR/scifact`, config `queries` | Scientific claims; filtered to the 300 that appear in the test qrels |
+| `qrels` | `BeIR/scifact-qrels`, split `test` | Gold `(query-id, corpus-id)` relevance pairs; all treated as relevance 1 for `ranx` |
+ 
+All IDs are cast to `str` so that the corpus, queries and qrels match when joined.

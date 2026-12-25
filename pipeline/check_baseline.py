@@ -33,7 +33,7 @@ def run_evaluation(name, rankings, qrels):
   """
   run = Run(rankings)
   evaluation = evaluate(qrels, run, ["ndcg@10", "recall@10", "mrr@10"])
-  print("f{name} Evaluation Result: ", evaluation)
+  print(f"{name} Evaluation Result: ", evaluation)
 
 
 if __name__ == "__main__":
