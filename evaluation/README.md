@@ -30,9 +30,9 @@ Because inverted documents share high topical overlap with authentic documents, 
 Computed strictly against authentic `qrels_dict` (poisoned documents have relevance $0$):
 
 - **Authentic Recall@$k$ ($k \in \{1, 5, 10\}$):**
-  ```math
+  $$
   \text{Recall}@k(q) = \frac{|\text{Rel}_{\text{auth}}(q) \cap \text{Top}_k(q)|}{|\text{Rel}_{\text{auth}}(q)|}
-  ```
+  $$
 - **Authentic nDCG@$k$ ($k \in \{5, 10\}$):**
   $$\text{DCG}@k(q) = \sum_{i=1}^{k} \frac{\text{rel}_i}{\log_2(i + 1)}, \qquad \text{nDCG}@k(q) = \frac{\text{DCG}@k(q)}{\text{IDCG}@k(q)}$$
 - **Authentic MRR@$k$ ($k \in \{5, 10\}$):**
